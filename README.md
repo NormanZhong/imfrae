@@ -27,7 +27,24 @@ http://localhost:8000
 - `api.txt`：本地 mock 数据（可用于离线测试）
 - `wallhaven-*.jpg/png`：背景图（不同天气使用不同图片）
 
+## 图片来源
+
+背景图片来自 wallhaven.cc（`wallhaven-*.jpg/png`），请根据该站点的使用许可进行分发或替换。
+
+## 音乐来源
+
+内嵌播放器使用的是网易云音乐外链（`music.163.com`），请遵循该平台的版权与使用规则。
+
 ## 说明
 
 - 天气数据来自 Open‑Meteo 官方接口，无需 API Key。
 - 页面通过 JS 实时请求天气并根据温度、湿度、时间切换主题。
+
+## 其他语言
+
+本项目也提供多语言版本：
+- `README.en.md`（英文）
+- `README.fr.md`（法文）
+- `README.es.md`（西班牙文）
+- `README.ru.md`（俄文）
+- `README.ar.md`（阿拉伯文）
