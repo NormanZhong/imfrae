@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>广西特色水果音乐播放页</title>
+    <title>天气音乐播放页（Open-Meteo）</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         /* 自定义动画和背景 */
@@ -18,27 +18,33 @@
             height: 100%;
         }
 
-        /* ========== 广西水果主题背景 ========== */
-        body.mango-season {
-            background: linear-gradient(135deg, #FDB913 0%, #FCA311 25%, #F5A623 50%, #E8A020 75%, #F4D03F 100%);
+        /* ========== 天气主题背景 ========== */
+        body.sunny {
+            background: linear-gradient(135deg, #FFD873 0%, #FFB74D 35%, #FF8A00 70%, #FFC300 100%);
             animation: naturalLight 10s ease infinite;
             background-size: 400% 400%;
         }
 
-        body.dragon-season {
-            background: linear-gradient(135deg, #FF6B9D 0%, #FF5A8A 25%, #E63B47 50%, #D63031 75%, #FF8C42 100%);
+        body.cloudy {
+            background: linear-gradient(135deg, #B0BEC5 0%, #90A4AE 40%, #607D8B 70%, #455A64 100%);
             animation: naturalLight 10s ease infinite;
             background-size: 400% 400%;
         }
 
-        body.mandarin-season {
-            background: linear-gradient(135deg, #FF9500 0%, #FF8C1A 25%, #FF7700 50%, #E67E22 75%, #FFA502 100%);
+        body.rainy {
+            background: linear-gradient(135deg, #4F6D7A 0%, #3A5A6F 30%, #2E485E 70%, #1F3246 100%);
             animation: naturalLight 10s ease infinite;
             background-size: 400% 400%;
         }
 
-        body.longan-season {
-            background: linear-gradient(135deg, #8B4513 0%, #A0522D 25%, #CD853F 50%, #DEB887 75%, #9D6B4C 100%);
+        body.snowy {
+            background: linear-gradient(135deg, #EAF6FF 0%, #CDE7FF 35%, #B3D8FF 70%, #E1F3FF 100%);
+            animation: naturalLight 10s ease infinite;
+            background-size: 400% 400%;
+        }
+
+        body.night {
+            background: linear-gradient(135deg, #0B1A3F 0%, #152A6F 40%, #1F3A8F 70%, #0B1A3F 100%);
             animation: naturalLight 10s ease infinite;
             background-size: 400% 400%;
         }
@@ -68,7 +74,7 @@
             }
         }
 
-        @keyframes floatFruit {
+        @keyframes floatWeather {
             0% {
                 transform: translateY(-20vh) translateX(var(--offset-x)) rotate(0deg) scale(1);
                 opacity: 0;
@@ -77,7 +83,7 @@
                 opacity: 0.9;
             }
             95% {
-                opacity: 0.8;
+                opacity: 0.75;
             }
             100% {
                 transform: translateY(130vh) translateX(calc(var(--offset-x) + 150px)) rotate(360deg) scale(0.7);
@@ -93,9 +99,9 @@
             animation: fadeIn 1s ease-out 0.4s backwards;
         }
 
-        .fruit-particle {
+        .weather-particle {
             position: absolute;
-            animation: floatFruit 25s infinite linear;
+            animation: floatWeather 25s infinite linear;
             filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.25));
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
         }
@@ -106,26 +112,14 @@
         .size-4 { font-size: 5rem; opacity: 0.85; }
         .size-5 { font-size: 6rem; opacity: 0.9; }
 
-        .fruit-btn {
-            @apply transition-all duration-300 ease-in-out;
-        }
-
-        .fruit-btn:hover {
-            @apply -translate-y-1;
-        }
-
-        .fruit-btn.active {
-            @apply scale-108;
-        }
-
-        .music-container {
-            @apply transition-all duration-300 ease-in-out;
+        .weather-card {
+            transition: all 0.4s ease;
             background: rgba(255, 255, 255, 0.25);
             backdrop-filter: blur(60px);
         }
 
-        .music-container:hover {
-            @apply -translate-y-2;
+        .weather-card:hover {
+            transform: translateY(-8px);
         }
 
         .texture-overlay {
@@ -140,134 +134,126 @@
         }
     </style>
 </head>
-<body class="mango-season overflow-hidden flex items-center justify-center">
-    <!-- 背景水果装饰 - 填满屏幕 -->
-    <div class="fruit-background fixed top-0 left-0 w-full h-full pointer-events-none z-10 overflow-hidden" id="fruitBg"></div>
+<body class="sunny overflow-hidden flex items-center justify-center">
+    <!-- 背景粒子装饰 -->
+    <div class="weather-bg fixed top-0 left-0 w-full h-full pointer-events-none z-10 overflow-hidden" id="weatherBg"></div>
 
     <!-- 主容器 -->
-    <div class="main-wrapper fixed inset-0 flex flex-col items-center justify-center z-50 pointer-events-none">
-        <!-- 水果季节选择器 -->
-        <div class="fruit-selector flex flex-wrap gap-2 sm:gap-3 md:gap-4 justify-center mb-4 md:mb-8 px-4 sm:px-5 pointer-events-auto">
-            <button class="fruit-btn active px-4 sm:px-6 md:px-8 py-2 md:py-3 text-xs sm:text-sm md:text-base font-bold rounded-full border-2 border-white border-opacity-70 bg-white bg-opacity-20 hover:bg-opacity-30 shadow-lg hover:shadow-xl text-gray-800" data-fruit="mango-season">🥭 芒果季</button>
-            <button class="fruit-btn px-4 sm:px-6 md:px-8 py-2 md:py-3 text-xs sm:text-sm md:text-base font-bold rounded-full border-2 border-white border-opacity-70 bg-white bg-opacity-20 hover:bg-opacity-30 shadow-lg hover:shadow-xl text-gray-800" data-fruit="dragon-season">🐉 火龙果</button>
-            <button class="fruit-btn px-4 sm:px-6 md:px-8 py-2 md:py-3 text-xs sm:text-sm md:text-base font-bold rounded-full border-2 border-white border-opacity-70 bg-white bg-opacity-20 hover:bg-opacity-30 shadow-lg hover:shadow-xl text-gray-800" data-fruit="mandarin-season">🍊 沙糖桔</button>
-            <button class="fruit-btn px-4 sm:px-6 md:px-8 py-2 md:py-3 text-xs sm:text-sm md:text-base font-bold rounded-full border-2 border-white border-opacity-70 bg-white bg-opacity-20 hover:bg-opacity-30 shadow-lg hover:shadow-xl text-gray-800" data-fruit="longan-season">👁️ 龙眼季</button>
-        </div>
-
-        <!-- 音乐播放器 -->
-        <div class="music-container pointer-events-auto rounded-4xl border-4 border-white border-opacity-40 px-6 sm:px-10 md:px-16 py-8 md:py-16 shadow-2xl hover:shadow-4xl relative overflow-hidden animate-slide-up" style="background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(60px);">
-            <!-- 纹理效果 -->
+    <div class="main-wrapper fixed inset-0 flex flex-col items-center justify-center z-50 pointer-events-none px-4">
+        <div class="weather-card pointer-events-auto bg-white/25 backdrop-blur-3xl rounded-4xl border-4 border-white/40 shadow-2xl hover:shadow-4xl relative overflow-hidden animate-slide-up max-w-xl w-full">
             <div class="absolute inset-0 pointer-events-none opacity-60 texture-overlay rounded-4xl"></div>
+            <div class="relative z-10 p-8 md:p-12">
+                <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-2 drop-shadow-lg tracking-wide" id="weatherTitle">☀️ 当前天气</h2>
+                <p class="text-sm md:text-base text-gray-700 font-medium mb-6 drop-shadow-md" id="weatherDesc">正在从 Open-Meteo 读取天气数据…</p>
 
-            <div class="relative z-10">
-                <!-- 标题 -->
-                <h2 class="text-2xl sm:text-3xl md:text-5xl font-black text-gray-800 mb-2 drop-shadow-lg tracking-wide">🎵 广西果园</h2>
+                <div class="grid grid-cols-2 gap-4 mb-6 text-gray-800">
+                    <div class="bg-white/40 rounded-2xl p-4 shadow-inner">
+                        <p class="text-xs uppercase font-semibold tracking-wide">温度</p>
+                        <p class="text-2xl font-bold" id="tempValue">--°C</p>
+                    </div>
+                    <div class="bg-white/40 rounded-2xl p-4 shadow-inner">
+                        <p class="text-xs uppercase font-semibold tracking-wide">湿度</p>
+                        <p class="text-2xl font-bold" id="humidityValue">--%</p>
+                    </div>
+                    <div class="bg-white/40 rounded-2xl p-4 shadow-inner col-span-2">
+                        <p class="text-xs uppercase font-semibold tracking-wide">风速</p>
+                        <p class="text-2xl font-bold" id="windValue">-- km/h</p>
+                    </div>
+                </div>
 
-                <!-- 副标题 -->
-                <p class="text-xs sm:text-sm md:text-base text-gray-700 font-medium mb-6 md:mb-8 drop-shadow-md" id="fruitText">芒果熟了，甜蜜音乐伴你</p>
-
-                <!-- 播放器 -->
-                <div class="flex justify-center animate-fade-in">
-                    <iframe 
-                        frameborder="no" 
-                        border="0" 
-                        marginwidth="0" 
-                        marginheight="0" 
-                        width="330" 
-                        height="86" 
-                        src="//music.163.com/outchain/player?type=2&id=1826256695&auto=1&height=66"
-                        class="rounded-2xl shadow-lg border-4 border-white border-opacity-30">
-                    </iframe>
+                <div class="flex justify-center gap-3">
+                    <button id="refreshBtn" class="px-6 py-3 rounded-full bg-white/40 hover:bg-white/60 text-gray-800 font-semibold shadow-md hover:shadow-xl transition pointer-events-auto">刷新天气</button>
+                    <button id="toggleParticlesBtn" class="px-6 py-3 rounded-full bg-white/30 hover:bg-white/50 text-gray-800 font-semibold shadow-md hover:shadow-xl transition pointer-events-auto">切换粒子</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        // 广西特色水果数据
-        const fruitMap = {
-            'mango-season': {
-                text: '🥭 金色的芒果，甜蜜的音乐',
-                fruits: ['🥭', '🌞', '🍃'],
-                desc: '邕州芒果，广西骄傲'
-            },
-            'dragon-season': {
-                text: '🐉 火龙果的红艳，音乐的热烈',
-                fruits: ['🐉', '❤️', '🌺'],
-                desc: '红心火龙果，清爽诱人'
-            },
-            'mandarin-season': {
-                text: '🍊 沙糖桔的甘甜，音乐的温暖',
-                fruits: ['🍊', '✨', '🌿'],
-                desc: '沙糖桔满树，丰收季节'
-            },
-            'longan-season': {
-                text: '👁️ 龙眼晶晶亮，听好音乐',
-                fruits: ['👁️', '🤎', '🍂'],
-                desc: '龙眼甜如蜜，滋补美味'
-            }
+        const weatherParticlesByType = {
+            sunny: ['☀️', '🌤️', '🌻', '🌞'],
+            cloudy: ['☁️', '🌥️', '🌫️', '🌩️'],
+            rainy: ['🌧️', '⛈️', '☔', '💧'],
+            snowy: ['❄️', '⛄', '🌨️', '🧣'],
+            night: ['🌙', '⭐', '🌌', '🌃']
         };
 
-        // 创建填满屏幕的水果背景
-        function createFruitBackground(fruits) {
-            const container = document.getElementById('fruitBg');
-            container.innerHTML = ''; // 清空旧水果
-            
-            // 创建120个水果覆盖整个屏幕
-            for (let i = 0; i < 120; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'fruit-particle';
-                
-                // 随机选择该季节的水果
-                const randomFruit = fruits[Math.floor(Math.random() * fruits.length)];
-                particle.textContent = randomFruit;
-                
-                // 随机大小
-                const sizeClass = Math.floor(Math.random() * 5) + 1;
-                particle.classList.add(`size-${sizeClass}`);
-                
-                // 在整个屏幕范围内随机分布
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.top = Math.random() * 120 - 20 + '%';
-                
-                // 随机动画延迟（产生瀑布效果）
-                particle.style.animationDelay = Math.random() * 5 + 's';
-                
-                // 随机动画时长
-                particle.style.animationDuration = Math.random() * 10 + 20 + 's';
-                
-                // 随机水平偏移
-                particle.style.setProperty('--offset-x', Math.random() * 300 - 150 + 'px');
-                
-                container.appendChild(particle);
+        function createWeatherParticles(symbols) {
+            const container = document.getElementById('weatherBg');
+            container.innerHTML = '';
+            for (let i = 0; i < 110; i++) {
+                const p = document.createElement('div');
+                p.className = 'weather-particle';
+                const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+                p.textContent = symbol;
+                const size = Math.floor(Math.random() * 5) + 1;
+                p.classList.add(`size-${size}`);
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 130 - 15 + '%';
+                p.style.animationDelay = Math.random() * 5 + 's';
+                p.style.animationDuration = Math.random() * 10 + 20 + 's';
+                p.style.setProperty('--offset-x', Math.random() * 400 - 200 + 'px');
+                container.appendChild(p);
             }
         }
 
-        // 水果按钮点击事件
-        document.querySelectorAll('.fruit-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const seasonClass = this.dataset.fruit;
-                
-                // 更新活跃状态
-                document.querySelectorAll('.fruit-btn').forEach(b => {
-                    b.classList.remove('active');
-                });
-                this.classList.add('active');
-                
-                // 更新body的季节类
-                document.body.className = seasonClass + ' overflow-hidden flex items-center justify-center';
-                
-                // 更新水果信息
-                const fruitInfo = fruitMap[seasonClass];
-                document.getElementById('fruitText').textContent = fruitInfo.text;
-                
-                // 创建新的水果背景
-                createFruitBackground(fruitInfo.fruits);
-            });
+        function selectWeatherTheme(weather) {
+            const body = document.body;
+            body.className = '';
+            body.classList.add(weather, 'overflow-hidden', 'flex', 'items-center', 'justify-center');
+        }
+
+        function describeWeather(weather) {
+            switch (weather) {
+                case 'sunny': return '阳光明媚，适合听音乐放松';
+                case 'cloudy': return '多云微风，音乐伴你安静思考';
+                case 'rainy': return '细雨绵绵，听听音乐让心平静';
+                case 'snowy': return '雪花飘落，暖心的音乐最适合';
+                case 'night': return '夜色静谧，音乐陪你入梦';
+                default: return '实时天气，适合播放音乐';
+            }
+        }
+
+        function pickWeatherCondition(data) {
+            const temp = data.current.temperature_2m;
+            const humidity = data.current.relative_humidity_2m ?? 0;
+            const hour = new Date(data.current.time).getHours();
+            if (hour >= 20 || hour < 6) return 'night';
+            if (temp <= 2) return 'snowy';
+            if (humidity > 80 && temp < 25) return 'rainy';
+            if (temp >= 25) return 'sunny';
+            if (humidity > 70) return 'cloudy';
+            return 'sunny';
+        }
+
+        async function loadWeather() {
+            try {
+                const res = await fetch('api.txt', { cache: 'no-store' });
+                const data = await res.json();
+                const theme = pickWeatherCondition(data);
+                selectWeatherTheme(theme);
+
+                document.getElementById('weatherTitle').textContent = (theme === 'night' ? '🌙 夜间' : theme === 'snowy' ? '❄️ 雪天' : theme === 'rainy' ? '🌧️ 雨天' : theme === 'cloudy' ? '☁️ 多云' : '☀️ 晴天') + ' 天气音乐';
+                document.getElementById('weatherDesc').textContent = describeWeather(theme);
+                document.getElementById('tempValue').textContent = `${data.current.temperature_2m.toFixed(1)}°C`;
+                document.getElementById('humidityValue').textContent = `${data.current.relative_humidity_2m ?? '--'}%`;
+                document.getElementById('windValue').textContent = `${data.current.wind_speed_10m.toFixed(1)} km/h`;
+
+                createWeatherParticles(weatherParticlesByType[theme]);
+            } catch (error) {
+                document.getElementById('weatherDesc').textContent = '无法读取天气数据，请检查 api.txt';
+                console.error(error);
+            }
+        }
+
+        document.getElementById('refreshBtn').addEventListener('click', loadWeather);
+        let particlesEnabled = true;
+        document.getElementById('toggleParticlesBtn').addEventListener('click', () => {
+            particlesEnabled = !particlesEnabled;
+            document.getElementById('weatherBg').style.display = particlesEnabled ? 'block' : 'none';
         });
 
-        // 初始化屏幕填满的水果背景
-        createFruitBackground(fruitMap['mango-season'].fruits);
+        loadWeather();
     </script>
 </body>
 </html>
