@@ -74,23 +74,6 @@
             }
         }
 
-        @keyframes floatWeather {
-            0% {
-                transform: translateY(-20vh) translateX(var(--offset-x)) rotate(0deg) scale(1);
-                opacity: 0;
-            }
-            5% {
-                opacity: 0.9;
-            }
-            95% {
-                opacity: 0.75;
-            }
-            100% {
-                transform: translateY(130vh) translateX(calc(var(--offset-x) + 150px)) rotate(360deg) scale(0.7);
-                opacity: 0;
-            }
-        }
-
         .animate-slide-up {
             animation: slideUp 0.8s ease-out;
         }
@@ -98,19 +81,6 @@
         .animate-fade-in {
             animation: fadeIn 1s ease-out 0.4s backwards;
         }
-
-        .weather-particle {
-            position: absolute;
-            animation: floatWeather 25s infinite linear;
-            filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.25));
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        .size-1 { font-size: 2rem; opacity: 0.6; }
-        .size-2 { font-size: 3rem; opacity: 0.7; }
-        .size-3 { font-size: 4rem; opacity: 0.8; }
-        .size-4 { font-size: 5rem; opacity: 0.85; }
-        .size-5 { font-size: 6rem; opacity: 0.9; }
 
         .weather-card {
             transition: all 0.4s ease;
@@ -129,15 +99,10 @@
             opacity: 0.6;
         }
 
-        @media (max-width: 640px) {
-            .size-5 { font-size: 3.5rem; }
-        }
     </style>
 </head>
 <body class="sunny overflow-hidden flex items-center justify-center">
     <!-- 背景粒子装饰 -->
-    <div class="weather-bg fixed top-0 left-0 w-full h-full pointer-events-none z-10 overflow-hidden" id="weatherBg"></div>
-
     <!-- 主容器 -->
     <div class="main-wrapper fixed inset-0 flex flex-col items-center justify-center z-50 pointer-events-none px-4">
         <div class="weather-card pointer-events-auto bg-white/25 backdrop-blur-3xl rounded-4xl border-4 border-white/40 shadow-2xl hover:shadow-4xl relative overflow-hidden animate-slide-up max-w-xl w-full">
@@ -161,41 +126,30 @@
                     </div>
                 </div>
 
+                <div class="mb-6">
+                    <p class="text-sm font-semibold text-gray-800 mb-2">🎧 正在播放</p>
+                    <div class="flex justify-center">
+                        <iframe
+                            frameborder="no"
+                            border="0"
+                            marginwidth="0"
+                            marginheight="0"
+                            width="330"
+                            height="86"
+                            src="//music.163.com/outchain/player?type=2&id=1826256695&auto=1&height=66"
+                            class="rounded-2xl shadow-lg border-4 border-white border-opacity-30">
+                        </iframe>
+                    </div>
+                </div>
+
                 <div class="flex justify-center gap-3">
                     <button id="refreshBtn" class="px-6 py-3 rounded-full bg-white/40 hover:bg-white/60 text-gray-800 font-semibold shadow-md hover:shadow-xl transition pointer-events-auto">刷新天气</button>
-                    <button id="toggleParticlesBtn" class="px-6 py-3 rounded-full bg-white/30 hover:bg-white/50 text-gray-800 font-semibold shadow-md hover:shadow-xl transition pointer-events-auto">切换粒子</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        const weatherParticlesByType = {
-            sunny: ['☀️', '🌤️', '🌻', '🌞'],
-            cloudy: ['☁️', '🌥️', '🌫️', '🌩️'],
-            rainy: ['🌧️', '⛈️', '☔', '💧'],
-            snowy: ['❄️', '⛄', '🌨️', '🧣'],
-            night: ['🌙', '⭐', '🌌', '🌃']
-        };
-
-        function createWeatherParticles(symbols) {
-            const container = document.getElementById('weatherBg');
-            container.innerHTML = '';
-            for (let i = 0; i < 110; i++) {
-                const p = document.createElement('div');
-                p.className = 'weather-particle';
-                const symbol = symbols[Math.floor(Math.random() * symbols.length)];
-                p.textContent = symbol;
-                const size = Math.floor(Math.random() * 5) + 1;
-                p.classList.add(`size-${size}`);
-                p.style.left = Math.random() * 100 + '%';
-                p.style.top = Math.random() * 130 - 15 + '%';
-                p.style.animationDelay = Math.random() * 5 + 's';
-                p.style.animationDuration = Math.random() * 10 + 20 + 's';
-                p.style.setProperty('--offset-x', Math.random() * 400 - 200 + 'px');
-                container.appendChild(p);
-            }
-        }
 
         function selectWeatherTheme(weather) {
             const body = document.body;
@@ -228,30 +182,38 @@
 
         async function loadWeather() {
             try {
-                const res = await fetch('api.txt', { cache: 'no-store' });
+                const latitude = 52.52;
+                const longitude = 13.419998;
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&hourly=relativehumidity_2m&timezone=auto`;
+                const res = await fetch(url, { cache: 'no-store' });
                 const data = await res.json();
-                const theme = pickWeatherCondition(data);
+
+                const humidityIndex = data.hourly.time.indexOf(data.current_weather.time);
+                const humidity = humidityIndex >= 0 ? data.hourly.relativehumidity_2m[humidityIndex] : undefined;
+
+                const theme = pickWeatherCondition({
+                    current: {
+                        temperature_2m: data.current_weather.temperature,
+                        relative_humidity_2m: humidity,
+                        wind_speed_10m: data.current_weather.windspeed,
+                        time: data.current_weather.time
+                    }
+                });
+
                 selectWeatherTheme(theme);
 
                 document.getElementById('weatherTitle').textContent = (theme === 'night' ? '🌙 夜间' : theme === 'snowy' ? '❄️ 雪天' : theme === 'rainy' ? '🌧️ 雨天' : theme === 'cloudy' ? '☁️ 多云' : '☀️ 晴天') + ' 天气音乐';
                 document.getElementById('weatherDesc').textContent = describeWeather(theme);
-                document.getElementById('tempValue').textContent = `${data.current.temperature_2m.toFixed(1)}°C`;
-                document.getElementById('humidityValue').textContent = `${data.current.relative_humidity_2m ?? '--'}%`;
-                document.getElementById('windValue').textContent = `${data.current.wind_speed_10m.toFixed(1)} km/h`;
-
-                createWeatherParticles(weatherParticlesByType[theme]);
+                document.getElementById('tempValue').textContent = `${data.current_weather.temperature.toFixed(1)}°C`;
+                document.getElementById('humidityValue').textContent = `${humidity !== undefined ? humidity + '%' : '--'}`;
+                document.getElementById('windValue').textContent = `${data.current_weather.windspeed.toFixed(1)} km/h`;
             } catch (error) {
-                document.getElementById('weatherDesc').textContent = '无法读取天气数据，请检查 api.txt';
+                document.getElementById('weatherDesc').textContent = '无法读取天气数据，请检查网络或 Open-Meteo API';
                 console.error(error);
             }
         }
 
         document.getElementById('refreshBtn').addEventListener('click', loadWeather);
-        let particlesEnabled = true;
-        document.getElementById('toggleParticlesBtn').addEventListener('click', () => {
-            particlesEnabled = !particlesEnabled;
-            document.getElementById('weatherBg').style.display = particlesEnabled ? 'block' : 'none';
-        });
 
         loadWeather();
     </script>
