@@ -1,5 +1,7 @@
 # Weather Music Page (Open‑Meteo)
 
+[中文](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [العربية](README.ar.md)
+
 A simple static weather music page powered by Open‑Meteo.
 The page switches background images based on current weather (sunny/cloudy/rainy/snowy/night) and shows temperature/humidity/wind speed, with an embedded music player.
 

@@ -1,5 +1,7 @@
 # Page musicale météo (Open‑Meteo)
 
+[中文](README.md) | [English](README.en.md) | [Español](README.es.md) | [Русский](README.ru.md) | [العربية](README.ar.md)
+
 Page statique simple utilisant les données météo d'Open‑Meteo.
 La page change l'image de fond selon la météo actuelle (ensoleillé/nuageux/pluvieux/neigeux/nuit) et affiche la température/l'humidité/vitesse du vent, avec un lecteur de musique intégré.
 

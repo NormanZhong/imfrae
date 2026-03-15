@@ -1,5 +1,7 @@
 # 天气音乐页面（Open‑Meteo）
 
+[English](README.en.md) | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [العربية](README.ar.md)
+
 这是一个基于 Open‑Meteo 天气数据的静态页面示例。
 页面会根据当前天气自动切换背景（晴/多云/雨/雪/夜间），并显示温度 / 湿度 / 风速，同时内嵌音乐播放器。
 
