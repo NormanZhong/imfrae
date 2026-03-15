@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>天气音乐播放页（Open-Meteo）</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     <style>
         /* 自定义动画和背景 */
         * {
@@ -16,6 +17,13 @@
         html, body {
             width: 100%;
             height: 100%;
+            color: rgba(255, 255, 255, 0.95);
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        h2, .weather-card p, .weather-card .text-2xl {
+            font-family: 'Dancing Script', cursive;
         }
 
         /* ========== 天气主题背景 ========== */
@@ -97,19 +105,19 @@
     <div class="main-wrapper fixed inset-0 flex items-center justify-center z-50 pointer-events-none px-4">
         <div class="weather-card pointer-events-auto bg-transparent rounded-4xl border-4 border-white/40 shadow-2xl hover:shadow-4xl relative overflow-hidden animate-slide-up max-w-xl w-full">
             <div class="relative z-10 p-8 md:p-12">
-                <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-2 drop-shadow-lg tracking-wide" id="weatherTitle">☀️ 当前天气</h2>
-                <p class="text-sm md:text-base text-gray-700 font-medium mb-6 drop-shadow-md" id="weatherDesc">正在从 Open-Meteo 读取天气数据…</p>
+                <h2 class="text-3xl md:text-5xl font-black text-white mb-2 drop-shadow-lg tracking-wide" id="weatherTitle">☀️ 当前天气</h2>
+                <p class="text-sm md:text-base text-white font-medium mb-6 drop-shadow-md" id="weatherDesc">正在从 Open-Meteo 读取天气数据…</p>
 
-                <div class="grid grid-cols-2 gap-4 mb-6 text-gray-800">
-                    <div class="bg-white/40 rounded-2xl p-4 shadow-inner">
+                <div class="grid grid-cols-2 gap-4 mb-6 text-white">
+                    <div class="bg-white/20 rounded-2xl p-4 shadow-inner">
                         <p class="text-xs uppercase font-semibold tracking-wide">温度</p>
                         <p class="text-2xl font-bold" id="tempValue">--°C</p>
                     </div>
-                    <div class="bg-white/40 rounded-2xl p-4 shadow-inner">
+                    <div class="bg-white/20 rounded-2xl p-4 shadow-inner">
                         <p class="text-xs uppercase font-semibold tracking-wide">湿度</p>
                         <p class="text-2xl font-bold" id="humidityValue">--%</p>
                     </div>
-                    <div class="bg-white/40 rounded-2xl p-4 shadow-inner col-span-2">
+                    <div class="bg-white/20 rounded-2xl p-4 shadow-inner col-span-2">
                         <p class="text-xs uppercase font-semibold tracking-wide">风速</p>
                         <p class="text-2xl font-bold" id="windValue">-- km/h</p>
                     </div>
