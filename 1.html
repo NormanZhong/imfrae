@@ -20,33 +20,23 @@
 
         /* ========== 天气主题背景 ========== */
         body.sunny {
-            background: linear-gradient(135deg, #FFD873 0%, #FFB74D 35%, #FF8A00 70%, #FFC300 100%);
-            animation: naturalLight 10s ease infinite;
-            background-size: 400% 400%;
+            background: url('wallhaven-sunny.jpg') center/cover fixed no-repeat;
         }
 
         body.cloudy {
-            background: linear-gradient(135deg, #B0BEC5 0%, #90A4AE 40%, #607D8B 70%, #455A64 100%);
-            animation: naturalLight 10s ease infinite;
-            background-size: 400% 400%;
+            background: url('wallhaven-cloudy.jpg') center/cover fixed no-repeat;
         }
 
         body.rainy {
-            background: linear-gradient(135deg, #4F6D7A 0%, #3A5A6F 30%, #2E485E 70%, #1F3246 100%);
-            animation: naturalLight 10s ease infinite;
-            background-size: 400% 400%;
+            background: url('wallhaven-rain.jpg') center/cover fixed no-repeat;
         }
 
         body.snowy {
-            background: linear-gradient(135deg, #EAF6FF 0%, #CDE7FF 35%, #B3D8FF 70%, #E1F3FF 100%);
-            animation: naturalLight 10s ease infinite;
-            background-size: 400% 400%;
+            background: url('wallhaven-snowy.jpg') center/cover fixed no-repeat;
         }
 
         body.night {
-            background: linear-gradient(135deg, #0B1A3F 0%, #152A6F 40%, #1F3A8F 70%, #0B1A3F 100%);
-            animation: naturalLight 10s ease infinite;
-            background-size: 400% 400%;
+            background: url('wallhaven-night.png') center/cover fixed no-repeat;
         }
 
         @keyframes naturalLight {
@@ -84,8 +74,8 @@
 
         .weather-card {
             transition: all 0.4s ease;
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(60px);
+            background: transparent;
+            backdrop-filter: none;
         }
 
         .weather-card:hover {
@@ -104,9 +94,8 @@
 <body class="sunny overflow-hidden flex items-center justify-center">
     <!-- 背景粒子装饰 -->
     <!-- 主容器 -->
-    <div class="main-wrapper fixed inset-0 flex flex-col items-center justify-center z-50 pointer-events-none px-4">
-        <div class="weather-card pointer-events-auto bg-white/25 backdrop-blur-3xl rounded-4xl border-4 border-white/40 shadow-2xl hover:shadow-4xl relative overflow-hidden animate-slide-up max-w-xl w-full">
-            <div class="absolute inset-0 pointer-events-none opacity-60 texture-overlay rounded-4xl"></div>
+    <div class="main-wrapper fixed inset-0 flex items-center justify-center z-50 pointer-events-none px-4">
+        <div class="weather-card pointer-events-auto bg-transparent rounded-4xl border-4 border-white/40 shadow-2xl hover:shadow-4xl relative overflow-hidden animate-slide-up max-w-xl w-full">
             <div class="relative z-10 p-8 md:p-12">
                 <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-2 drop-shadow-lg tracking-wide" id="weatherTitle">☀️ 当前天气</h2>
                 <p class="text-sm md:text-base text-gray-700 font-medium mb-6 drop-shadow-md" id="weatherDesc">正在从 Open-Meteo 读取天气数据…</p>
